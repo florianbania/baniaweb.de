@@ -19,7 +19,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://prod.spline.design" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="dns-prefetch" href="https://formspree.io">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Spline-Runtime + Scene parallel vorladen, damit Roboter sofort sichtbar wird (nur Desktop) -->
+  <link rel="modulepreload" href="https://unpkg.com/@splinetool/runtime@1.9.48/build/runtime.js" media="(min-width: 769px) and (hover: hover)">
+  <link rel="preload" as="fetch" href="https://prod.spline.design/Nzeozzq5wTQGOv1e/scene.splinecode" crossorigin media="(min-width: 769px) and (hover: hover)">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -93,6 +100,11 @@
       left: 30%;
       z-index: 0;
       pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .spline-wrap.is-ready {
+      opacity: 1;
     }
     .spline-wrap canvas {
       width: 100% !important;
@@ -103,8 +115,32 @@
     @media (max-width: 1024px) {
       .spline-wrap { left: 20%; right: -12%; }
     }
+    /* Mobile: 3D komplett aus — Spline ist auf Touch sinnlos (kein Cursor-Follow), frisst Akku */
     @media (max-width: 768px) {
-      .spline-wrap { left: 10%; right: -5%; opacity: 0.5; }
+      .spline-wrap { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spline-wrap { display: none !important; }
+    }
+
+    /* Mobile-Hero-Fallback: zusätzlicher Glow rechts statt Roboter */
+    .hero-mobile-glow {
+      display: none;
+      position: absolute;
+      top: 50%;
+      right: -20%;
+      width: 70vw;
+      height: 70vw;
+      max-width: 500px;
+      max-height: 500px;
+      transform: translateY(-50%);
+      background: radial-gradient(circle at center, rgba(0,102,255,0.35), transparent 60%);
+      filter: blur(40px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    @media (max-width: 768px) {
+      .hero-mobile-glow { display: block; }
     }
   </style>
 </head>
@@ -130,18 +166,35 @@
   <!-- HERO -->
   <section class="relative pt-40 pb-32 overflow-hidden hero-grad">
 
-    <!-- Spline 3D Scene -->
-    <div class="spline-wrap" aria-hidden="true">
+    <!-- Mobile-Fallback Glow (statt Roboter auf Touch) -->
+    <div class="hero-mobile-glow" aria-hidden="true"></div>
+
+    <!-- Spline 3D Scene (nur Desktop, keine Touch-Devices, kein reduced-motion) -->
+    <div class="spline-wrap" id="spline-wrap" aria-hidden="true">
       <canvas id="spline-canvas"></canvas>
     </div>
     <script type="module">
-      import { Application } from 'https://unpkg.com/@splinetool/runtime@1.9.48/build/runtime.js';
-      const canvas = document.getElementById('spline-canvas');
-      if (canvas) {
-        const app = new Application(canvas);
-        app.load('https://prod.spline.design/Nzeozzq5wTQGOv1e/scene.splinecode')
-          .then(() => console.log('[Spline] Scene geladen'))
-          .catch(err => console.error('[Spline] Fehler:', err));
+      const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+      const isTouch = window.matchMedia('(hover: none)').matches || ('ontouchstart' in window);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const slowConnection = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+
+      if (isDesktop && !isTouch && !reducedMotion && !slowConnection) {
+        try {
+          const { Application } = await import('https://unpkg.com/@splinetool/runtime@1.9.48/build/runtime.js');
+          const canvas = document.getElementById('spline-canvas');
+          const wrap = document.getElementById('spline-wrap');
+          if (canvas && wrap) {
+            const app = new Application(canvas);
+            await app.load('https://prod.spline.design/Nzeozzq5wTQGOv1e/scene.splinecode');
+            wrap.classList.add('is-ready');
+            console.log('[Spline] Scene geladen');
+          }
+        } catch (err) {
+          console.error('[Spline] Fehler:', err);
+        }
+      } else {
+        console.log('[Spline] Übersprungen (Mobile/Touch/Reduced-Motion/Slow-Connection)');
       }
     </script>
 
