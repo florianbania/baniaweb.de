@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impressum | Bania Web</title>
+  <meta name="robots" content="noindex, follow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { brand: '#0066FF', 'ink-950': '#07070A' } } }
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; background-color: #050505; color: #FAFAFA; }
+    .grain { position: relative; }
+    .grain::before { content: ""; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.03; z-index: 9999; pointer-events: none; }
+  </style>
+</head>
+<body class="grain">
+  <div class="max-w-3xl mx-auto px-6 py-20">
+    <a href="/" class="inline-flex items-center text-sm text-zinc-400 hover:text-white transition mb-12">
+      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      Zurück zur Startseite
+    </a>
+    
+    <h1 class="text-3xl md:text-5xl font-bold mb-10 tracking-tight">Impressum</h1>
+    
+    <div class="space-y-8 text-zinc-300 leading-relaxed">
+      <div>
+        <h3 class="font-semibold text-white mb-2 text-lg">Angaben gemäß § 5 DDG</h3>
+        <p>Florian Bania<br>Friedensstr. 50<br>50181 Bedburg</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white mb-2 text-lg">Kontakt</h3>
+        <p>Telefon: 015129856271<br>E-Mail: <a href="mailto:info@baniaweb.de" class="text-brand hover:underline">info@baniaweb.de</a></p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white mb-2 text-lg">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+        <p>Florian Bania<br>Friedensstr. 50<br>50181 Bedburg</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white mb-2 text-lg">Umsatzsteuerbesonderheit</h3>
+        <p>Aufgrund der Kleinunternehmerregelung gemäß § 19 UStG wird keine Umsatzsteuer ausgewiesen.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white mb-2 text-lg">EU-Streitschlichtung</h3>
+        <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" class="text-brand hover:underline">https://ec.europa.eu/consumers/odr/</a>.<br>Meine E-Mail-Adresse findest du oben im Impressum.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-white mb-2 text-lg">Verbraucherstreitbeilegung/Universalschlichtungsstelle</h3>
+        <p>Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
